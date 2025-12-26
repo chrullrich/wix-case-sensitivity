@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package Name="Sample"
+           Language="0"
+           Version="1.0.0.0"
+           Manufacturer="Me"
+           UpgradeCode="E9EE0CA5-06D7-44FB-B336-69C50541062E">
+
+    <MajorUpgrade DowngradeErrorMessage="DowngradeErrorMessage"/>
+    <Media Cabinet="media1.cab" EmbedCab="yes" Id="1"/>
+
+    <Feature Id="Sample" Level="1" Title="Sample">
+      <ComponentGroupRef Id="SampleFiles"/>
+    </Feature>
+
+    <ComponentGroup Id="SampleFiles" Directory="INSTALLFOLDER">
+      <Files Include="SourceDir\**">
+        <Exclude Files="SourceDir\uppercase\**"/>
+        <Exclude Files="SourceDir\UpperCase\Excluded.txt"/>
+        <Exclude Files="SourceDir\LowerCase\**"/>
+      </Files>
+      <Component>
+        <File Id="UpperCase.txt" Source="SourceDir\UpperCase\UpperCase.txt"/>
+      </Component>
+    </ComponentGroup>
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Sample"/>
+    </StandardDirectory>
+    
+  </Package>
+</Wix>
